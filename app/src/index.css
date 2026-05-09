@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-cream text-brand-ink font-sans antialiased;
+    background-image:
+      radial-gradient(1000px 500px at 110% -10%, rgba(255, 212, 0, 0.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(209, 31, 31, 0.12), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-brand-yellow text-brand-ink;
+  }
+}
+
+@layer components {
+  .display {
+    @apply font-display tracking-tight uppercase;
+    text-shadow: 3px 3px 0 #1a0b0b;
+  }
+
+  .display-tight {
+    @apply font-display uppercase tracking-tight;
+  }
+
+  .stamp {
+    @apply inline-flex items-center gap-2 rounded-full border-2 border-brand-ink bg-brand-yellow px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-ink;
+  }
+
+  .surface {
+    @apply rounded-2xl border-2 border-brand-ink bg-white shadow-chunky;
+  }
+}
