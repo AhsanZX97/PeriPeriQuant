@@ -16,25 +16,34 @@ export function SendCvDialog({
   endpoint = '/api/cv',
 }: SendCvDialogProps) {
   const [open, setOpen] = useState(false)
+  const [formStartedAt, setFormStartedAt] = useState<number | null>(null)
+
+  function closeDialog() {
+    setOpen(false)
+    setFormStartedAt(null)
+  }
 
   return (
     <>
       <Button
         className={className}
         size="lg"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setFormStartedAt(Date.now())
+          setOpen(true)
+        }}
         type="button"
       >
         {buttonLabel}
       </Button>
 
-      {open && (
+      {open && formStartedAt != null && (
         <div
           role="dialog"
           aria-modal="true"
           className="fixed inset-0 z-[100] grid place-items-center bg-black/60 p-4"
           onMouseDown={(e) => {
-            if (e.target === e.currentTarget) setOpen(false)
+            if (e.target === e.currentTarget) closeDialog()
           }}
         >
           <div
@@ -55,14 +64,17 @@ export function SendCvDialog({
               <button
                 type="button"
                 className="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-brand-ink bg-white shadow-chunky-sm hover:bg-brand-cream"
-                onClick={() => setOpen(false)}
+                onClick={closeDialog}
                 aria-label="Close"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div className="p-5">
-              <SendCv endpoint={endpoint} />
+              <SendCv
+                endpoint={endpoint}
+                formStartedAt={formStartedAt}
+              />
               <p className="mt-4 text-xs text-brand-ink/60">
                 By sending a CV you consent to us receiving it in our Discord
                 channel. Don’t include secrets you don’t want forwarded.
@@ -74,4 +86,3 @@ export function SendCvDialog({
     </>
   )
 }
-

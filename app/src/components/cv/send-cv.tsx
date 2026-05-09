@@ -1,9 +1,11 @@
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { CV_FORM_STARTED_FIELD, CV_HONEYPOT_FIELD } from '@/lib/cv-free-guards'
 
 type SendCvProps = {
   endpoint: string
+  formStartedAt: number
   className?: string
   maxSizeBytes?: number
 }
@@ -16,10 +18,12 @@ function isPdfFile(file: File) {
 
 export function SendCv({
   endpoint,
+  formStartedAt,
   className,
   maxSizeBytes = 5 * 1024 * 1024,
 }: SendCvProps) {
   const id = useId()
+  const hpRef = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [status, setStatus] = useState<'idle' | 'uploading' | 'done'>('idle')
@@ -46,10 +50,18 @@ export function SendCv({
       return
     }
 
+    const elapsed = Date.now() - formStartedAt
+    if (elapsed < 2000) {
+      setError('Give it a second, then try again.')
+      return
+    }
+
     setStatus('uploading')
     try {
       const form = new FormData()
       form.append('cv', file)
+      form.append(CV_HONEYPOT_FIELD, hpRef.current?.value ?? '')
+      form.append(CV_FORM_STARTED_FIELD, String(formStartedAt))
 
       const res = await fetch(endpoint, { method: 'POST', body: form })
       if (!res.ok) {
@@ -65,7 +77,18 @@ export function SendCv({
   }
 
   return (
-    <form onSubmit={onSubmit} className={cn('space-y-3', className)}>
+    <form onSubmit={onSubmit} className={cn('relative space-y-3', className)}>
+      <input
+        ref={hpRef}
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        title=""
+        defaultValue=""
+        className="pointer-events-none absolute left-[-10000px] top-0 h-px w-px opacity-0"
+      />
+
       <div className="space-y-2">
         <label htmlFor={id} className="font-bold uppercase tracking-wide">
           Upload your CV
@@ -116,4 +139,3 @@ export function SendCv({
     </form>
   )
 }
-

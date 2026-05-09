@@ -24,6 +24,8 @@ Then open http://localhost:5173.
 
 **Important:** the Discord webhook URL must never be exposed to the browser.
 
+**No-key hardening (always on):** honeypot field (`company_site`, must stay empty), timestamp when the modal opens (`cv_form_started_at`) so submits faster than **~2.5s** or older than **1 hour** are rejected, **User-Agent** must look like a real browser (length ≥ 12), **`Content-Length`** cannot wildly exceed the PDF cap, only the **`cv`** file part is accepted, plus existing **PDF magic bytes** and **per-IP daily** limits. Tune with `CV_MIN_SUBMIT_MS` and `CV_MAX_FORM_AGE_MS` in `.env`.
+
 - **Local dev:** `server/cv-server.mjs` handles `POST /api/cv` (same validation + Discord forward as production).
 - **Production (Vercel):** `api/cv.ts` is a serverless function at `/api/cv`. You do **not** run `cv-server` on Vercel.
 
@@ -48,7 +50,7 @@ This uses `concurrently` so **Windows/macOS/Linux** all start both processes. Th
 1. In Vercel: set **Root Directory** to `app` (this repo’s Vite project).
 2. Add **Environment Variables** (Production + Preview as you prefer):
    - `DISCORD_WEBHOOK_URL`
-   - Optional: `CV_MAX_UPLOADS_PER_DAY`, `CV_MAX_FILE_SIZE_BYTES`
+   - Optional: `CV_MAX_UPLOADS_PER_DAY`, `CV_MAX_FILE_SIZE_BYTES`, `CV_MIN_SUBMIT_MS`, `CV_MAX_FORM_AGE_MS`
 3. Deploy. The SPA rewrite lives in `vercel.json`; `/api/cv` is handled by `api/cv.ts`.
 
 **Limits:** Vercel request body size caps apply (often ~4.5MB on Hobby). If uploads fail with 413, lower `CV_MAX_FILE_SIZE_BYTES` (for example `4194304`) or upgrade plan.
