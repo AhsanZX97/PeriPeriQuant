@@ -2,7 +2,7 @@ import { ScrollText } from 'lucide-react'
 import { Container, Section } from '@/components/ui/section'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardBody, CardTitle } from '@/components/ui/card'
-import { DiscordButton } from '@/components/discord-button'
+import { SendCvDialog } from '@/components/cv/send-cv-dialog'
 
 export function LegalIshPage() {
   return (
@@ -42,7 +42,7 @@ export function LegalIshPage() {
               If you joined for the Discord, congrats &mdash; you understood
               the product.
             </p>
-            <DiscordButton size="lg" />
+            <SendCvDialog buttonLabel="Send CV" />
           </Card>
         </Container>
       </Section>

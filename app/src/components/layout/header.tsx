@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react'
 import logo from '@/assets/logo.png'
 import { siteConfig } from '@/config/site'
 import { cn } from '@/lib/utils'
-import { DiscordButton } from '@/components/discord-button'
+import { SendCvDialog } from '@/components/cv/send-cv-dialog'
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -69,7 +69,7 @@ export function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-2">
-          <DiscordButton size="sm" />
+          <SendCvDialog buttonLabel="Send CV" />
         </div>
 
         <button
@@ -105,7 +105,7 @@ export function Header() {
               </NavLink>
             ))}
             <div className="mt-3" onClick={closeMenu}>
-              <DiscordButton className="w-full" size="lg" />
+              <SendCvDialog className="w-full" buttonLabel="Send CV" />
             </div>
           </div>
         </div>

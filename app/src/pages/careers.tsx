@@ -2,7 +2,7 @@ import { CheckCircle2, Sparkles } from 'lucide-react'
 import { Container, Section } from '@/components/ui/section'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardBody, CardTitle } from '@/components/ui/card'
-import { DiscordButton } from '@/components/discord-button'
+import { SendCvDialog } from '@/components/cv/send-cv-dialog'
 import { jobs } from '@/content/jobs'
 
 export function CareersPage() {
@@ -113,7 +113,7 @@ export function CareersPage() {
                   <p className="mt-1 text-brand-ink">{job.apply}</p>
                 </CardBody>
 
-                <DiscordButton size="lg" label={`Apply for ${job.title}`} />
+                <SendCvDialog buttonLabel={`Send CV for ${job.title}`} />
               </Card>
             ))}
           </div>
@@ -131,7 +131,7 @@ export function CareersPage() {
               a screenshot, or pure confidence.
             </p>
             <div className="mt-6 flex justify-center">
-              <DiscordButton size="xl" />
+              <SendCvDialog buttonLabel="Send CV" />
             </div>
           </div>
         </Container>

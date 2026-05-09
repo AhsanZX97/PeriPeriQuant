@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Container, Section } from '@/components/ui/section'
 import { Badge } from '@/components/ui/badge'
-import { DiscordButton } from '@/components/discord-button'
+import { SendCvDialog } from '@/components/cv/send-cv-dialog'
 import { faqs } from '@/content/faqs'
 import { cn } from '@/lib/utils'
 
@@ -64,7 +64,7 @@ export function FAQPage() {
           </div>
 
           <div className="mt-10 flex justify-center">
-            <DiscordButton size="lg" label="Ask on Discord" />
+            <SendCvDialog buttonLabel="Send CV" />
           </div>
         </Container>
       </Section>

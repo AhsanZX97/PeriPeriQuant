@@ -1,6 +1,6 @@
 import { Container, Section } from '@/components/ui/section'
 import { Badge } from '@/components/ui/badge'
-import { DiscordButton } from '@/components/discord-button'
+import { SendCvDialog } from '@/components/cv/send-cv-dialog'
 import { team } from '@/content/team'
 import { cn } from '@/lib/utils'
 
@@ -91,7 +91,7 @@ export function TeamPage() {
                 They&rsquo;re hanging out in Discord. Slide in.
               </p>
             </div>
-            <DiscordButton size="lg" />
+            <SendCvDialog buttonLabel="Send CV" />
           </div>
         </Container>
       </Section>

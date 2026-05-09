@@ -1,7 +1,7 @@
 import { Container, Section } from '@/components/ui/section'
 import { Badge } from '@/components/ui/badge'
 import { InternalLinkButton } from '@/components/ui/link-button'
-import { DiscordButton } from '@/components/discord-button'
+import { SendCvDialog } from '@/components/cv/send-cv-dialog'
 
 export function NotFoundPage() {
   return (
@@ -25,7 +25,7 @@ export function NotFoundPage() {
           <InternalLinkButton to="/" size="lg">
             Back to home
           </InternalLinkButton>
-          <DiscordButton variant="yellow" size="lg" />
+          <SendCvDialog buttonLabel="Send CV" />
         </div>
       </Container>
     </Section>

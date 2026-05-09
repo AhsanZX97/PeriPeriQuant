@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import logo from '@/assets/logo.png'
 import { siteConfig } from '@/config/site'
-import { DiscordButton } from '@/components/discord-button'
+import { SendCvDialog } from '@/components/cv/send-cv-dialog'
 
 export function Footer() {
   return (
@@ -17,7 +17,7 @@ export function Footer() {
             <p className="max-w-xs text-sm text-brand-cream/80">
               {siteConfig.tagline}
             </p>
-            <DiscordButton variant="yellow" size="md" />
+            <SendCvDialog buttonLabel="Send CV" />
           </div>
 
           <div className="space-y-3">

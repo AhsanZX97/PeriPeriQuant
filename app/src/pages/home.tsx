@@ -3,7 +3,7 @@ import { Section, Container } from '@/components/ui/section'
 import { Card, CardBody, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { InternalLinkButton } from '@/components/ui/link-button'
-import { DiscordButton } from '@/components/discord-button'
+import { SendCvDialog } from '@/components/cv/send-cv-dialog'
 import logo from '@/assets/logo.png'
 
 export function HomePage() {
@@ -39,7 +39,7 @@ export function HomePage() {
                 whole point of this website is to send you somewhere fun.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <DiscordButton size="xl" />
+                <SendCvDialog buttonLabel="Send CV" />
                 <InternalLinkButton to="/team" variant="outline" size="xl">
                   Meet the team <ArrowRight className="h-4 w-4" />
                 </InternalLinkButton>
@@ -171,7 +171,7 @@ export function HomePage() {
                 </li>
               </ol>
               <div className="mt-6">
-                <DiscordButton variant="yellow" size="lg" />
+                <SendCvDialog buttonLabel="Send CV" />
               </div>
             </Card>
           </div>
@@ -200,7 +200,7 @@ export function HomePage() {
                 Discord.
               </p>
               <div className="flex justify-center pt-2">
-                <DiscordButton size="xl" />
+                <SendCvDialog buttonLabel="Send CV" />
               </div>
             </div>
           </div>
